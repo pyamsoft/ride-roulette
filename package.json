@@ -7,7 +7,7 @@
     "@emotion/styled": "11.14.1",
     "@mui/icons-material": "9.6.0",
     "@mui/material": "9.6.0",
-    "jotai": "3.0.2",
+    "jotai": "3.1.0",
     "react": "19.3.1",
     "react-confetti": "6.4.0",
     "react-dom": "19.3.1",
