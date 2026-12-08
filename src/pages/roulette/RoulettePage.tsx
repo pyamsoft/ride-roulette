@@ -270,6 +270,10 @@ export const RoulettePage: React.FunctionComponent<RouletteProps> = function (
     typeIncludeQuickEat,
   );
 
+  React.useEffect(() => {
+    setFinalIndex(-1);
+  }, [attractionList]);
+
   // Grab the ref for causing random spins
   const listRef = React.useRef<GridImperativeAPI>(null);
 
