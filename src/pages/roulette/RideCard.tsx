@@ -101,8 +101,11 @@ export const RideCard: React.FunctionComponent<{
   const park = useParkToName(attraction.park);
 
   const handleGoTo = React.useCallback(() => {
-    const path = attraction.url.replace(/^\/+/, "");
-    window.open(`https://disneyland.disney.go.com/${path}`, "_blank");
+    window.open(
+      `https://disneyland.disney.go.com${attraction.url}`,
+      "_blank",
+      "noopener,noreferrer",
+    );
   }, [attraction]);
 
   return (
