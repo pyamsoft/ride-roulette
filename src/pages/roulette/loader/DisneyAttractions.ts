@@ -113,19 +113,31 @@ const createDCANewAttraction = function (data: {
   };
 };
 
+// Season windows approximate Disney's yearly announced dates:
+// https://disneyparksblog.com/dlr/halloween-and-fall-celebrations-at-disneyland/
+// https://disneyland.disney.go.com/events-tours/disney-california-adventure/food-and-wine-festival/
+const toMonthDay = function (date: Date): number {
+  return (date.getMonth() + 1) * 100 + date.getDate();
+};
+
 const isHalloweenTime = function (date: Date): boolean {
-  const m = date.getMonth() + 1;
-  return m === 10;
+  const md = toMonthDay(date);
+  return md >= 820 && md <= 1031;
 };
 
 const isHolidayTime = function (date: Date): boolean {
-  const m = date.getMonth() + 1;
-  return m === 11 || m === 12;
+  const md = toMonthDay(date);
+  return md >= 1113 || md <= 106;
+};
+
+const isHauntedMansionHolidayTime = function (date: Date): boolean {
+  const md = toMonthDay(date);
+  return md >= 820 || md <= 106;
 };
 
 const isFoodWineTime = function (date: Date): boolean {
-  const m = date.getMonth() + 1;
-  return m === 4;
+  const md = toMonthDay(date);
+  return md >= 228 && md <= 428;
 };
 
 const addDisneylandAttractions = async function (
@@ -690,16 +702,6 @@ const addDisneylandAttractions = async function (
           "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/250/127/75/dam/wdpro-assets/dlr/parks-and-tickets/attractions/disneyland/its-a-small-world-holiday/its-a-small-world-holiday-bright-16x9.jpg?1680910305814",
         type: AttractionType.RIDE,
       }),
-
-      // Haunted holiday
-      createDLRNewAttraction({
-        id: "18249927;entityType=Attraction",
-        name: "Haunted Mansion Holiday",
-        url: "haunted-mansion-holiday",
-        imageUrl:
-          "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/250/127/75/dam/wdpro-assets/dlr/parks-and-tickets/attractions/disneyland/haunted-mansion-holiday/haunted-mansion-holiday-00.jpg?1685560308530",
-        type: AttractionType.RIDE,
-      }),
     ];
   } else {
     attractions = [
@@ -713,8 +715,26 @@ const addDisneylandAttractions = async function (
           "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/250/127/75/dam/disneyland/attractions/disneyland/its-a-small-world/small-world-exterior-16x9.jpg?1674230761751",
         type: AttractionType.RIDE,
       }),
+    ];
+  }
 
-      // Haunted holiday
+  if (isHauntedMansionHolidayTime(date)) {
+    attractions = [
+      ...attractions,
+
+      createDLRNewAttraction({
+        id: "18249927;entityType=Attraction",
+        name: "Haunted Mansion Holiday",
+        url: "haunted-mansion-holiday",
+        imageUrl:
+          "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/250/127/75/dam/wdpro-assets/dlr/parks-and-tickets/attractions/disneyland/haunted-mansion-holiday/haunted-mansion-holiday-00.jpg?1685560308530",
+        type: AttractionType.RIDE,
+      }),
+    ];
+  } else {
+    attractions = [
+      ...attractions,
+
       createDLRNewAttraction({
         id: "353347;entityType=Attraction",
         name: "Haunted Mansion",
