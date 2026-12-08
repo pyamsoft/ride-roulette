@@ -310,7 +310,12 @@ export const RoulettePage: React.FunctionComponent<RouletteProps> = function (
 
         <Box sx={BOX_SPACE_SX} />
 
-        <ActionSection {...selectors} spin={spin} onSpin={onSpin} />
+        <ActionSection
+          {...selectors}
+          spin={spin}
+          canSpin={attractionList.length > 0}
+          onSpin={onSpin}
+        />
       </Stack>
     </Box>
   );
@@ -338,16 +343,20 @@ const useSpin = function (
   const [counter, setCounter] = React.useState(0);
 
   const handleSpin = React.useCallback(() => {
+    if (attractions.length <= 0) {
+      return;
+    }
+
     setSpin(true);
     onSelectIndex(-1);
-  }, [setSpin, onSelectIndex]);
+  }, [attractions, setSpin, onSelectIndex]);
 
   const handleScrollToRandomPosition = React.useCallback(
     (final: boolean) => {
       const i = Math.random() * attractions.length;
       // Fast convert this floating point into an int without floor()
       const index = ~~i;
-      if (index >= 0) {
+      if (index < attractions.length) {
         const c = listRef.current;
         if (c) {
           c.scrollToColumn({ index, align: "center" });

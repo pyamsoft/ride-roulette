@@ -192,7 +192,7 @@ const ACTION_TEXT_SX: SxProps = {
 
 export const ActionSection: React.FunctionComponent<ActionProps & Selectors> =
   function (props) {
-    const { spin, onSpin } = props;
+    const { spin, canSpin, onSpin } = props;
     return (
       <Container maxWidth="md">
         <Stack direction="column" sx={ACTION_PROPS}>
@@ -201,7 +201,7 @@ export const ActionSection: React.FunctionComponent<ActionProps & Selectors> =
             variant="contained"
             fullWidth={true}
             onClick={onSpin}
-            disabled={spin}
+            disabled={spin || !canSpin}
           >
             {spin ? "Spinning..." : "Spin!"}
           </Button>
